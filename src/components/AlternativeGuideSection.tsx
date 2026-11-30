@@ -443,7 +443,7 @@ export const AlternativeGuideSection: React.FC = () => {
 
               <div className="p-4 overflow-y-auto flex items-center justify-center bg-stone-100">
                 <img
-                  src="/assets/aistudio/_____19534901.jfif"
+                  src={`${import.meta.env.BASE_URL}assets/aistudio/_____19534901.jfif`}
                   alt="벤슨 아이스크림 공식 가격표 원본"
                   className="w-full h-auto rounded-xl shadow-lg border-2 border-stone-800"
                 />
