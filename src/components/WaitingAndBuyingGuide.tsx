@@ -1,6 +1,6 @@
 import React from 'react';
 import { WAITING_STEPS } from '@/src/data/mochiData';
-import { Clock, ShieldAlert, CheckCircle2, Flame, MapPin, Sparkles, AlertTriangle } from 'lucide-react';
+import { Clock, ShieldAlert, CheckCircle2, Flame, Sparkles, AlertTriangle, Megaphone, CalendarClock, Smartphone } from 'lucide-react';
 
 export const WaitingAndBuyingGuide: React.FC = () => {
   return (
@@ -62,6 +62,58 @@ export const WaitingAndBuyingGuide: React.FC = () => {
           </div>
         </div>
 
+        {/* 🎟️ CATCHTABLE RESERVATION SYSTEM NOTICE */}
+        <div className="max-w-4xl mx-auto mt-6 bg-white border-2 border-[#D4AF37]/60 rounded-2xl p-5 sm:p-7 shadow-sm">
+          <div className="flex flex-col sm:flex-row items-start gap-4">
+            <div className="w-10 h-10 rounded-full bg-[#24140C] text-[#D4AF37] flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+              <CalendarClock className="w-5 h-5" />
+            </div>
+            <div className="space-y-3 flex-1 w-full">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#24140C] text-[#F3E5AB] text-[11px] font-bold">
+                  <Megaphone className="w-3 h-3 text-[#D4AF37]" />
+                  <span>공지</span>
+                </span>
+                <h4 className="font-bold text-[#24140C] text-base sm:text-lg">
+                  캐치테이블 당일 예약 시스템 안내
+                </h4>
+              </div>
+
+              <div className="space-y-2.5 text-xs sm:text-sm text-stone-700 leading-relaxed">
+                <p>
+                  캐치테이블은 <strong className="text-[#24140C]">매일 오전 10시</strong>에 열리는 <strong className="text-[#8B6E14]">당일 예약 창</strong>에서 방문 시간대를 선택합니다.
+                </p>
+
+                <div className="bg-[#FDFBF7] border border-stone-200 rounded-xl p-3.5 space-y-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-bold text-[#24140C] text-xs">예약 가능 시간대 (총 4개 · 중복 선택 불가):</span>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {['10:30', '11:30', '12:30', '13:30'].map((slot) => (
+                        <span
+                          key={slot}
+                          className="px-2.5 py-0.5 rounded-lg bg-[#24140C] text-[#F3E5AB] font-bold text-xs tabular-nums"
+                        >
+                          {slot}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <p className="text-xs text-stone-600">
+                    예약 시간은 <strong>10:30 / 11:30 / 12:30 / 13:30</strong> 총 4개이며, <strong>중복 선택은 불가</strong>합니다.
+                  </p>
+                </div>
+
+                <div className="flex items-start gap-2 bg-rose-50/80 border border-rose-200 rounded-xl p-3 text-rose-950 text-xs">
+                  <Smartphone className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                  <span>
+                    <strong>휴대폰 번호당 1인만 예약 가능</strong>하므로 일행과 함께 방문하시는 경우 <strong>일행은 각자 신청</strong>해야 합니다.
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* 4-Step Visual Timeline */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
           {WAITING_STEPS.map((step, idx) => (
@@ -87,6 +139,12 @@ export const WaitingAndBuyingGuide: React.FC = () => {
                 <p className="text-xs text-[#8B6E14] font-semibold mt-1">
                   권장 시간: {step.time}
                 </p>
+                {'notice' in step && step.notice && (
+                  <div className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-300/90 text-amber-950 text-[11px] font-bold">
+                    <Megaphone className="w-3 h-3 text-amber-700 shrink-0" />
+                    <span>{step.notice}</span>
+                  </div>
+                )}
                 <p className="text-xs sm:text-sm text-stone-600 mt-2.5 leading-relaxed">
                   {step.desc}
                 </p>
